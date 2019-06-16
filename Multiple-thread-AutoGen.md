@@ -11,7 +11,12 @@ For GenFds phase, the GenFds tool has multiple steps, Genffs for each module, Ge
 
 For AutoGen phase, there also 2 main steps, one is to evaluate the global settings the other is to generate files for each module. But currently, they are mixed together. So in this article, we will see how to separate these 2 steps and make the second step run in parallel.
 
-## Refine the AutoGen implement
+## Refine the AutoGen implementation
+The following implementation issues stop people trying to enable multiple-thread Autogen.
+* The dependency relationship between WorkspaceAutoGen, PlatformAutogGen and ModuleAutoGen is complex. 
+* Lazy evaluation style code.
+* Super long functions.
+
 # What problems need to resolved
 ## Dependencies
 * Platform AutoGen vs Module AutoGen

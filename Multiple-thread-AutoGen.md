@@ -10,6 +10,8 @@
 ### Multiple process
 * Python multiple thread vs Python multiple process
 * Main process vs sub process
+* Logging
+* Error handling
 ## How to implement Multiple-thread AutoGen
 * Create a data structure sharing between ModuleAutogen and Global
 * Main process do:

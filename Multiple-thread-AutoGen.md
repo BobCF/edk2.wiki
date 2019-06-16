@@ -54,24 +54,10 @@ When a sub-process crash, the other process need to stop also.
 
 # How to implement Multiple-thread AutoGen
 ## Shared Data
-### Simple PCD Object.
-`
-    def __init__(self,TokenCName,TokenSpaceGuidCName,Type,DatumType,SkuInfoList,DefaultValue,
-                 MaxDatumSize,UserDefinedDefaultStoresFlag,validateranges,
-                 validlists,expressions,CustomAttribute,TokenValue):
-        self.TokenCName = TokenCName 
-        self.TokenSpaceGuidCName = TokenSpaceGuidCName
-        self.Type = Type
-        self.DatumType = DatumType
-        self.SkuInfoList = SkuInfoList
-        self.DefaultValue = DefaultValue
-        self.MaxDatumSize = MaxDatumSize
-        self.UserDefinedDefaultStoresFlag = UserDefinedDefaultStoresFlag
-        self.validateranges = validateranges
-        self.validlists = validlists
-        self.expressions = expressions
-        self.CustomAttribute = CustomAttribute
-        self.TokenValue = TokenValue`
+The shared data is a dict including the following information.
+* Platform PCD: a Pcd object set. Each Pcd has the finalized Pcd default value, Pcd Type and etc.
+* 
+
 ## Tasks in main-process and sub-process
 * Main process do:
     * Global setting evaluation

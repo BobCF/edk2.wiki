@@ -20,9 +20,11 @@ The relationship among WorkspaceAutoGen, PlatformAutoGen and ModuleAutoGen is mu
 3. In ModuleAutoGen object initialization function, the WorkspaceAutoGen object is also one of its input parameters. 
 4. For PlatformAutoGen and ModuleAutoGen, Some ModuleAutoGen functions call PlatformAutogen functions while some PlatformAutoGen functions need to call ModuleAutoGen functions. So ModuleAutoGen and PlatformAutoGen depends on each other. 
 
-* Pcd
-* Global settings vs Module settings
-* GenFds and Build Report
+Actually, ModuleAutoGen don't need all the information or functions of PlatformAutoGen, the same situation applies on PlatformAutogen-WorkspaceAutoge and ModuleAutoGen-WorkspaceAutoGen as well. So we need to figure out what is the exactly information and functions needed between each pair of AutoGens. 
+
+### Pcd
+### Global settings vs Module settings
+### GenFds and Build Report
 ## Multiple process
 * Python multiple thread vs Python multiple process
 * Main process vs sub process

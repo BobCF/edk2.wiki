@@ -1,18 +1,24 @@
-## Why multiple-thread AutoGen is needed
-* Performance
-* Refine the AutoGen implement
-## What problems need to resolved
-### Dependencies
+# Why multiple-thread AutoGen is needed
+## Performance
+Build process can be split into 3 phases, AutoGen phase, Make phase and GenFds phase. AutoGen phase is mainly to evaluate all the global settings which are from build options, Dsc files, Fdf file and Dec files, and apply those global settings to modules and then generate each module's autogen.h, autogen.c and makefile; Make phase is to execute make command in each module build folder; and GenFds phase is to combine each module's binary file into FD image based on the UEFI spec.
+
+For Make Phase, we have enabled the multiple-thread because all the dependency of a module are written in module's makefile, "make" program can evaluate the module's dependency and build a module into the .efi file. There are two problems need to resolved when enable multiple-thread make. One is the dependency between Library and Module. The module build depends on library build result because edk2 use static link for .efi file, the Module's .efi file generation need library's .lib files ready. The other is to avoid same Library module build at the same time in different thread.
+To resolve these 2 issue, the build tool has a scheduler which feed the proper module or library to the working thread so that it can make sure the module's dependent library is build before the module build and a library is only build once. 
+
+
+## Refine the AutoGen implement
+# What problems need to resolved
+## Dependencies
 * Platform AutoGen vs Module AutoGen
 * Pcd
 * Global settings vs Module settings
 * GenFds and Build Report
-### Multiple process
+## Multiple process
 * Python multiple thread vs Python multiple process
 * Main process vs sub process
 * Logging
 * Error handling
-## How to implement Multiple-thread AutoGen
+# How to implement Multiple-thread AutoGen
 * Create a data structure sharing between ModuleAutogen and Global
 * Main process do:
     * Global setting evaluation
@@ -26,6 +32,6 @@
     * Create Module Autogen.h and Augogen.c
 * Process number
     * mp.cpu_count()/2
-## How to verify and testing
+# How to verify and testing
 * The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
 * Performance testing

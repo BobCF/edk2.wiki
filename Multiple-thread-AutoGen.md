@@ -38,9 +38,11 @@ Build Report and AsBuildInf need ModuleAutoGen as input.
 ### Python multiple thread vs Python multiple process
 Because of python GIL, the python multiple-thread can only use one CPU core. Python multiple-thread is good for the application which is IO intensive. AutoGen phase is a Compute-intensive task, even creating makefile, autogen.c and autogen.h are IO process, calculate the content of each file takes the more time. There is a case in the POC branch shows using multiple-thread is not helpful for performance improvement.
 
-Python multiple process is good for Compute-intensive tasks. 
+Python multiple process is good for Compute-intensive tasks. Python multiple process will start additional python interpreter to run the sub process code. Multiple process can use more CPU resource so the build performance can be improved.
 
 ### Main process vs sub process
+
+The data shared between Main process and sub process need to be pickle-able. The sub process number and the size of the shared data should be considered.
 
 ### Logging
 ### Error handling

@@ -38,11 +38,13 @@ Build Report and AsBuildInf need ModuleAutoGen as input.
 ### Python multiple thread vs Python multiple process
 Because of python GIL, the python multiple-thread can only use one CPU core. Python multiple-thread is good for the application which is IO intensive. AutoGen phase is a Compute-intensive task, even creating makefile, autogen.c and autogen.h are IO process, calculate the content of each file takes the more time. There is a case in the POC branch shows using multiple-thread is not helpful for performance improvement.
 
-Python multiple process is good for Compute-intensive tasks. Python multiple process will start additional python interpreter to run the sub process code. Multiple process can use more CPU resource so the build performance can be improved.
+Python multiple process is good for Compute-intensive tasks. It starts additional python interpreter to run the sub process code. So it can use more CPU resource and then build performance can be improved.
 
 ### Main process vs sub process
-
-The data shared between Main process and sub process need to be pickle-able. The sub process number and the size of the shared data should be considered.
+* In multiple-thread mode, the objects in memory can shared among threads, while in multiple-process mode, the data shared between Main process and sub process need to be pickle-able and transfer from one process to another process. 
+* As mentioned above, each ModuleAutoGen has a member of PlatformAutoGen, indirectly has a member of WorkspaceAutoGen. We should not create PlatformAutoGen and WorkspaceAutoGen in each sub-process because that will cause waste and global data inconsistent. The global data should be evaluated in main process and passed to each sub-process. 
+* In the main process, we'll evaluate global settings, schedule make, generate report and generate AsBuildInf, these tasks need have all AutoGen objects. In sub-process, we'll mainly handle module specific things such as apply global settings to itself, generate autogen files. That's in both main process and sub process, we need ModuleAutoGen, that also means we need platformautogen and workspaceautogen. 
+* We need to resolve the conflict between item 2# and item 3#
 
 ### Logging
 ### Error handling

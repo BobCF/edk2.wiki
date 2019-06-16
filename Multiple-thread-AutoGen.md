@@ -22,7 +22,9 @@ The relationship among WorkspaceAutoGen, PlatformAutoGen and ModuleAutoGen is mu
 
 Actually, ModuleAutoGen don't need all the information or functions of PlatformAutoGen, the same situation applies on PlatformAutogen-WorkspaceAutoge and ModuleAutoGen-WorkspaceAutoGen as well. So we need to figure out what is the exactly information and functions needed between each pair of AutoGens. 
 
-### Pcd
+### PCD
+The source of a PCD can be multiple files including build command, Dsc file, Fdf file, Inf file and Dec file; while the destination of a PCD is two, one is the Module, the other is the dynamic PCD database.
+
 ### Global settings vs Module settings
 ### GenFds and Build Report
 ## Multiple process

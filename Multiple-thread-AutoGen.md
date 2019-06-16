@@ -55,7 +55,8 @@ When a sub-process crash, the other process need to stop also.
 # How to implement Multiple-thread AutoGen
 ## Shared Data
 ### Simple PCD Object.
-`class PCD_DATA():
+`
+class PCD_DATA():
     def __init__(self,TokenCName,TokenSpaceGuidCName,Type,DatumType,SkuInfoList,DefaultValue,
                  MaxDatumSize,UserDefinedDefaultStoresFlag,validateranges,
                  validlists,expressions,CustomAttribute,TokenValue):

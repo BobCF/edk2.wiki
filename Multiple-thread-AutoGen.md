@@ -23,10 +23,17 @@ The relationship among WorkspaceAutoGen, PlatformAutoGen and ModuleAutoGen is mu
 Actually, ModuleAutoGen don't need all the information or functions of PlatformAutoGen, the same situation applies on PlatformAutogen-WorkspaceAutoge and ModuleAutoGen-WorkspaceAutoGen as well. So we need to figure out what is the exactly information and functions needed between each pair of AutoGens. 
 
 ### PCD
-The source of a PCD can be multiple files including build command, Dsc file, Fdf file, Inf file and Dec file; while the destination of a PCD is two, one is the Module, the other is the dynamic PCD database.
+The source of a PCD related information can be multiple files including build command, Dsc file, Fdf file, Inf file and Dec file; while the destination of a PCD is two, one is the Module, the other is the dynamic PCD database. So we need to evaluate a PCD setting and generate dynamci pcd database globally, and apply the final PCD settings to each module individually.
 
 ### Global settings vs Module settings
-### GenFds and Build Report
+Besides the PCD, the following information are also need to evaluate globally and apply to each module individually.
+* Build options 
+* Module's library instances
+* Basic build Information ( Arch, Target, ToolChain, Platform name and etc)
+
+### Build Report and AsBuildInf
+Build Report and AsBuildInf need ModuleAutoGen as input.
+
 ## Multiple process
 * Python multiple thread vs Python multiple process
 * Main process vs sub process

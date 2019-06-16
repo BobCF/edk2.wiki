@@ -20,7 +20,7 @@
     * Create Module Makefile 
     * Create Module Autogen.h and Augogen.c
 * Process number
-mp.cpu_count()//2
+    * mp.cpu_count()//2
 ## How to implement Multiple-thread AutoGen
 * Create a data structure sharing between ModuleAutogen and Global
 ## How to verify and testing

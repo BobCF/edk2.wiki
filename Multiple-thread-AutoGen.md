@@ -13,7 +13,13 @@ For AutoGen phase, there also 2 main steps, one is to evaluate the global settin
 
 # What problems need to resolved
 ## Dependencies
-* Platform AutoGen vs Module AutoGen
+### Workspace AutoGen, Platform AutoGen and Module AutoGen
+The relationship among WorkspaceAutoGen, PlatformAutoGen and ModuleAutoGen is mutual inclusion. 
+1. In WorkspaceAutoGen object initialization function, all the PlatformAutoGen objects and ModuleAutoGen objects are created.
+2. In PlatformAutoGen object initialization function, the WorkspaceAutoGen object is also one of its input parameters.
+3. In ModuleAutoGen object initialization function, the WorkspaceAutoGen object is also one of its input parameters. 
+4. For PlatformAutoGen and ModuleAutoGen, Some ModuleAutoGen functions call PlatformAutogen functions while some PlatformAutoGen functions need to call ModuleAutoGen functions. So ModuleAutoGen and PlatformAutoGen depends on each other. 
+
 * Pcd
 * Global settings vs Module settings
 * GenFds and Build Report

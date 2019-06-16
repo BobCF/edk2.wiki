@@ -2,9 +2,12 @@
 ## Performance
 Build process can be split into 3 phases, AutoGen phase, Make phase and GenFds phase. AutoGen phase is mainly to evaluate all the global settings which are from build options, Dsc files, Fdf file and Dec files, and apply those global settings to modules and then generate each module's autogen.h, autogen.c and makefile; Make phase is to execute make command in each module build folder; and GenFds phase is to combine each module's binary file into FD image based on the UEFI spec.
 
-For Make Phase, we have enabled the multiple-thread because all the dependency of a module are written in module's makefile, "make" program can evaluate the module's dependency and build a module into the .efi file. There are two problems need to resolved when enable multiple-thread make. One is the dependency between Library and Module. The module build depends on library build result because edk2 use static link for .efi file, the Module's .efi file generation need library's .lib files ready. The other is to avoid same Library module build at the same time in different thread.
+For Make phase, we have enabled the multiple-thread because all the dependency of a module are written in module's makefile, "make" program can evaluate the module's dependency and build a module into the .efi file. There are two problems need to resolved when enable multiple-thread make. One is the dependency between Library and Module. The module build depends on library build result because edk2 use static link for .efi file, the Module's .efi file generation need library's .lib files to be ready. The other is to avoid same Library module build at the same time in different thread.
 To resolve these 2 issue, the build tool has a scheduler which feed the proper module or library to the working thread so that it can make sure the module's dependent library is build before the module build and a library is only build once. 
 
+For GenFds phase, the GenFds tool has multiple steps, Genffs for each module, GenFv and GenFd. Genffs is a action for each individual module while GenFv and GenFd are global actions. Currently, with --genfds-multi-thread build option, build tool can put genffs command into module's makefile so that it genffs can run in parallel in Make phase. 
+
+ 
 
 ## Refine the AutoGen implement
 # What problems need to resolved

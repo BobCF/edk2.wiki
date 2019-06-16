@@ -23,6 +23,7 @@
     * Create Module Makefile 
     * Create Module Autogen.h and Augogen.c
 * Process number
-    * mp.cpu_count()//2
+    * mp.cpu_count()/2
 ## How to verify and testing
+* The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
 * Performance testing

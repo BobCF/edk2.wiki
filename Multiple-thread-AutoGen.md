@@ -47,7 +47,11 @@ Python multiple process is good for Compute-intensive tasks. It starts additiona
 * We need to resolve the conflict between item 2# and item 3#
 
 ### Logging
+Make sure the log message not mess.
+
 ### Error handling
+When a sub-process crash, the other process need to stop also.
+
 # How to implement Multiple-thread AutoGen
 * Create a data structure sharing between ModuleAutogen and Global
 * Main process do:

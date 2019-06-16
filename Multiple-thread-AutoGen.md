@@ -56,7 +56,6 @@ When a sub-process crash, the other process need to stop also.
 ## Shared Data
 ### Simple PCD Object.
 `
-class PCD_DATA():
     def __init__(self,TokenCName,TokenSpaceGuidCName,Type,DatumType,SkuInfoList,DefaultValue,
                  MaxDatumSize,UserDefinedDefaultStoresFlag,validateranges,
                  validlists,expressions,CustomAttribute,TokenValue):

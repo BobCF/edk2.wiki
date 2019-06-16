@@ -9,6 +9,9 @@
 * GenFds and Build Report
 ### Multiple process
 * Python multiple thread vs Python multiple process
+* Main process vs sub process
+## How to implement Multiple-thread AutoGen
+* Create a data structure sharing between ModuleAutogen and Global
 * Main process do:
     * Global setting evaluation
     * Create Dynamic Pcd DataBase and generate Pcd Driver's makefile, autogen.h and autogen.c
@@ -21,7 +24,5 @@
     * Create Module Autogen.h and Augogen.c
 * Process number
     * mp.cpu_count()//2
-## How to implement Multiple-thread AutoGen
-* Create a data structure sharing between ModuleAutogen and Global
 ## How to verify and testing
 * Performance testing

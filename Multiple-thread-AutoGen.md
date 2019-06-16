@@ -53,7 +53,30 @@ Make sure the log message not mess.
 When a sub-process crash, the other process need to stop also.
 
 # How to implement Multiple-thread AutoGen
-* Create a data structure sharing between ModuleAutogen and Global
+## Shared Data
+### Simple PCD Object.
+
+`  
+class PCD_DATA():
+    def __init__(self,TokenCName,TokenSpaceGuidCName,Type,DatumType,SkuInfoList,DefaultValue,
+                 MaxDatumSize,UserDefinedDefaultStoresFlag,validateranges,
+                 validlists,expressions,CustomAttribute,TokenValue):
+        self.TokenCName = TokenCName 
+        self.TokenSpaceGuidCName = TokenSpaceGuidCName
+        self.Type = Type
+        self.DatumType = DatumType
+        self.SkuInfoList = SkuInfoList
+        self.DefaultValue = DefaultValue
+        self.MaxDatumSize = MaxDatumSize
+        self.UserDefinedDefaultStoresFlag = UserDefinedDefaultStoresFlag
+        self.validateranges = validateranges
+        self.validlists = validlists
+        self.expressions = expressions
+        self.CustomAttribute = CustomAttribute
+        self.TokenValue = TokenValue
+`
+
+## Tasks in main-process and sub-process
 * Main process do:
     * Global setting evaluation
     * Create Dynamic Pcd DataBase and generate Pcd Driver's makefile, autogen.h and autogen.c
@@ -64,7 +87,8 @@ When a sub-process crash, the other process need to stop also.
     * Evaluate the include files for a Module
     * Create Module Makefile 
     * Create Module Autogen.h and Augogen.c
-* Process number
+## PlatformAutoGen and WorkspaceAutoGen in sub-process
+## Process number
     * mp.cpu_count()/2
 # How to verify and testing
 * The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2

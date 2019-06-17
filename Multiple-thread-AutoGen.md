@@ -54,9 +54,26 @@ When a sub-process crash, the other process need to stop also.
 
 # How to implement Multiple-thread AutoGen
 ## Shared Data
-The shared data is a dict including the following information.
+The shared data is a dict including the following information. It's pickle-able data set. The shared data set define balance the size of shared data and the time cost of generating these data.
 * Platform PCD: a Pcd object set. Each Pcd has the finalized Pcd default value, Pcd Type and etc.
-* 
+* Platform Module PCD: a Pcd object set. It stores the PCD settings defined in a module scope in Dsc file.
+* Module Library Instance: The Map of module to its library instances.
+* Platform Build Options: Build options defined in Dsc file.
+* ToolDef: ToolDef information which is filtered by current toolchain.
+* Module build options: Build options defined in module scope in Dsc file.
+* Platform Basic Information: Include WorkspaceDir, BuildTarget, ToolChain, BuildRuleFile, Current Arch, ArchList, Dsc File.
+* Module Unique Name: The unique name for name conflict modules
+* ToolChainFamily: ToolChains which is filtered by current toolchain.
+* BuildRuleFamily: BuildRules which is filtered by current toolchain.
+* MixedPcd: Mixed type pcd set.
+* Pcd from command line: Pcd value from command line.
+* Build Command: Platform build command.
+* AsBuildModulezList: module list from fdf
+* Global Defines: global macro from Dsc.
+* Macros from command line: global macro from Command line.
+* Environment variable: Environment variable
+* PackageList: list of dec file.
+* GuidDict: platform guids.
 
 ## Tasks in main-process and sub-process
 * Main process do:

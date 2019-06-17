@@ -89,7 +89,7 @@ The shared data is a dict including the following information. It's pickle-able 
 ## PlatformAutoGen and WorkspaceAutoGen in sub-process
 In AutoGen/ModuleAutoGenHelper.py, I define WorkspaceInfo to provide the necessary interface as WorkspaceAutoGen; and defined PlatformInfo to provide necessary interface as PlatformAutoGen. The implementation of those interfaces are simpler, some of them just return the data retrieved from shared data.
 
-## Multiple process
+## Multiple Process
 I set the process number as the half of the process number which is passed to build.py. That's because when building a platform with IA32 and X64 arches, the make phase of the first Arch overlap with the second Arch autogen phase.
 
 Each sub-process need to restore the same environment variable as main-process, read the shared data, create WorkspaceInfo object and PlatformInfo object and handle the module which is retrieved from a queue.
@@ -99,3 +99,6 @@ When all the sub-process finished its tasks, the task queue get empty, the main-
 # How to verify and testing
 * The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
 * Performance testing
+
+# Another Benifit
+By implementing this feature, we have to separate the original autogen phase into 2 small sub-phase, global setting evaluation phase and module autogen phase. As such, we can cache the global settings for incremental build that will save the global setting evaluation time if user only change the module's file.

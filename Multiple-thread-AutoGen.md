@@ -54,8 +54,8 @@ When a sub-process crash, the other process need to stop also.
 
 # How to implement Multiple-thread AutoGen
 ## Shared Data
-The shared data is a dict including the following information. It's pickle-able data set. The shared data set define balance the size of shared data and the time cost of generating these data.
-* Platform PCD: a Pcd object set. Each Pcd has the finalized Pcd default value, Pcd Type and etc.
+The shared data is a dict including the following information. It's pickle-able data set. The shared data set define balance the size of shared data and the time cost of generating these data. The definition refer to AutoGen/DataPipe.py
+* Platform PCD: a Module to Pcd object set dict. Each Pcd has the finalized Pcd default value, Pcd Type and etc. The Pcd object here is a simplified PcdClassObject class. 
 * Platform Module PCD: a Pcd object set. It stores the PCD settings defined in a module scope in Dsc file.
 * Module Library Instance: The Map of module to its library instances.
 * Platform Build Options: Build options defined in Dsc file.

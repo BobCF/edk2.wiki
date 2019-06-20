@@ -22,6 +22,8 @@ Module level checkpoint are:
 * library inf files
 * module's all header file.
 
+Platform level checkpoints are evaluated in WorkspaceAutoGen._InitWorker
+
 ## Hash based incremental build
 ## Cache based incremental build
 # Implementation

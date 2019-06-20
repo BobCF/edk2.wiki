@@ -3,7 +3,7 @@ In a build process, there are multiple intermediate files generated. If the buil
 # Design
 For a platform build process, there are 5 phases. They are pre-build, autogen, make, genfds, postbuild. Basetools build.py implement the autogen, make and genfds phase, and leave the pre-build and post-build for platform implementation. Here I'll focus on BaseTools implemented phases.
 ## Timestamp based incremental build
-Timestamp based incremental build re-uses the output of AutoGen phase and output in Make phase. 
+Timestamp based incremental build re-uses the output of AutoGen phase and output in Make phase. For Make phase, timestamp based re-use is support by make program naturally. 
 ## Hash based incremental build
 ## Cache based incremental build
 # Implementation

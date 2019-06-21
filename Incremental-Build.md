@@ -2,8 +2,9 @@
 In a build process, there are multiple intermediate files generated. If the build tool re-use the intermediate files which is generated in previous build, we say it's a incremental build. BaseTools provides 3 options for incremental build. They are timestamp based incremental build, hash based incremental build and cache based incremental build. This wiki will discuss these kinds of incremental build.
 # Design
 For a platform build process, there are 5 phases. They are pre-build, autogen, make, genfds, postbuild. Basetools build.py implement the autogen, make and genfds phase, and leave the pre-build and post-build for platform implementation. Here I'll focus on BaseTools implemented phases.
+
 ## Timestamp based incremental build
-Timestamp based incremental build re-uses the output of AutoGen phase and the output in Make phase. For Make phase, timestamp based re-use is supported by make program naturally. The quality and efficiency of incremental build in Make phase are completely depends on make program. For AutoGen phase, the purpose of this method is to try to skip the step of creating autogen.c, autogen.c and the step of creating makefile
+Timestamp based incremental build re-uses the output of AutoGen phase and the output in Make phase. For Make phase, timestamp based re-use is supported by make program naturally. The quality and efficiency of incremental build in Make phase are completely depends on make program. For AutoGen phase, the purpose of this method is to try to skip the step of creating autogen files.
 
 There are 2 levels of checkpoint for AutoGen phase incremental build, platform level, module level. 
 
@@ -33,7 +34,39 @@ As we mentioned above, the purpose of this method is to skip creating autogen.c,
 4. Otherwise return True.
 5. Since in one build process, all the checkpoints file do not change, we use a global variable gSikpAutoGenCache to cache the result of CanSkip().
 
+Timestamp based incremental build is the build-in feature in build tool.
+
 ## Hash based incremental build
+Hash based incremental build can skip the step of generating autogen files and the step of executing make together. ModuleAutoGen.CanSkipbyHash() function is used to check if a module's build result can be re-used. It's called before ModuleAutoGen.CreateCodeFile() and ModuleAutoGen.CreateMakeFile() functions in AutoGen phase. If CanSkipbyHash return True, build will skip this module's autogen process and make process as well. If CanSkipbyHash return False, timestamp based incremental build process take effect.
+
+### Hash value generation
+There are 3 levels of hash.
+#### Platform level hash
+Platform level hash value is evaluated in WorkspaceAutoGen._InitWorker function, after the platform checkpoints for timestamp based incremental build being evaluated.
+
+Platform level hash value is calculated by md5 algorithm with the file content of the file lists:
+* fdf file and all its include fdf files
+* dsc file and its include dsc file
+* build options (build write build options into a file). 
+* PcdTokenNumber (build tool write PcdTokenNumber into a file).
+* build_rule.txt 
+* tools_def.txt
+
+The hash value is stored in build folder and a global variable.
+
+#### Package level hash
+Package level hash value is evaluated in WorkspaceAutoGen._InitWorker function, in the loop of Arches. Each package of each arch has a hash value.
+
+Package level hash value is calculated by md5 algorithm with the file content of the file lists:
+* dec file
+* All files under package include paths.
+
+The hash value is stored in build folder and a global variable.
+#### Module level hash
+### Hash value usage
+
+Hash based incremental build is enabled by --hash build option
+
 ## Cache based incremental build
 # Implementation
 ## Timestamp based incremental build

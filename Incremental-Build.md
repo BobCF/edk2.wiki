@@ -63,6 +63,16 @@ Package level hash value is calculated by md5 algorithm with the file content of
 
 The hash value is stored in build folder and a global variable.
 #### Module level hash
+Module level hash value is evaluated in ModuleAutoGen.CanSkipByHash function. 
+
+Module level hash value is calculated by md5 algorithm with the file content of the file lists:
+* Platform Hash value
+* Dependent package hash value
+* All its library hash value
+* Module itself INF file content
+* File content of all files listed in Source section of INF file.
+
+The hash value is stored in build folder and a global variable.
 ### Hash value usage
 
 Hash based incremental build is enabled by --hash build option

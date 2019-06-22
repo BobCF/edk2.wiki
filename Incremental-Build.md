@@ -79,9 +79,9 @@ Platform level hash value and package level hash value are a part of Module hash
 Hash based incremental build is enabled by --hash build option. Platform level hash value and package level hash value are calculate only once in on build process.
 
 ## Cache based incremental build
-Based on the hash value, cache based incremental build enable build tool to re-use the binary files out of Build folder. Those binary files and hash value file composite to the build cache. The build cache can be provided by user himself/herself or by others like CI infrastructure. 
+Based on the hash value, cache based incremental build enable build tool to re-use the binary files out of Build folder. Those binary files and a hash value file make up the build cache. The build cache can be provided by user himself/herself or by others like CI infrastructure. 
 
-The
+The build option --hash --binary-destination=<build cache folder> is used to generate build cache. The build option --hash --binary-source=<build cache folder> is used to use binary from build cache.
 
 # Implementation
 ## Timestamp based incremental build

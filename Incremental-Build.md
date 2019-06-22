@@ -83,10 +83,15 @@ Based on the hash value, cache based incremental build enable build tool to re-u
 
 The build option --hash --binary-destination=<build cache folder> is used to generate build cache. The build option --hash --binary-source=<build cache folder> is used to use binary from build cache.
 
-# Implementation
-## Timestamp based incremental build
-## Hash based incremental build
-## Cache based incremental build
+Generate build cache action happens in CreateAsBuiltInf function which is run after Make phase. Build tool copy the following files to build cache folder.
+* Module hash file
+* Module output files
+* Module .depx file
+* Module .gdb file
+* Module OffsetBin file
+
+Use build cache action happens in Module.GenModuleHash function. Build tool check if the module hash value is equal to the value in module hash file in the build cache folder. If same, build tool will copy the binary files from cache folder to build folder.
+
 # Testing
 ## Timestamp based incremental build
 ## Hash based incremental build

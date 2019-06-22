@@ -74,10 +74,15 @@ Module level hash value is calculated by md5 algorithm with the file content of 
 
 The hash value is stored in build folder and a global variable.
 ### Hash value usage
+Platform level hash value and package level hash value are a part of Module hash value. Module hash value will be calculated in very build process and compared with corresponding hash value created and stored in previous build. If two hash value is the same, then build will ignore this module's autogen action and make action; otherwise build tool will autogen and make and update the hash value for a module.
 
-Hash based incremental build is enabled by --hash build option
+Hash based incremental build is enabled by --hash build option. Platform level hash value and package level hash value are calculate only once in on build process.
 
 ## Cache based incremental build
+Based on the hash value, cache based incremental build enable build tool to re-use the binary files out of Build folder. Those binary files and hash value file composite to the build cache. The build cache can be provided by user himself/herself or by others like CI infrastructure. 
+
+The
+
 # Implementation
 ## Timestamp based incremental build
 ## Hash based incremental build

@@ -84,9 +84,9 @@ The shared data is a dict including the following information. It's pickle-able 
     * Generate build report
 * Sub process do:
     * Evaluate the include files for a Module
-    * Create Module Makefile 
-    * Create Module Autogen.h and Augogen.c
-    * Create AsBuildInf
+    * Generate the content of Module Makefile and create that file. 
+    * Generate the content of Module AutoGen.c, AutoGen.h and create those files. 
+    * Generate the content of Module AsBuildInf and create that file.
 ## PlatformAutoGen and WorkspaceAutoGen in sub-process
 In AutoGen/ModuleAutoGenHelper.py, I define WorkspaceInfo to provide the necessary interface as WorkspaceAutoGen; and defined PlatformInfo to provide necessary interface as PlatformAutoGen. The implementation of those interfaces are simpler, some of them just return the data retrieved from shared data.
 

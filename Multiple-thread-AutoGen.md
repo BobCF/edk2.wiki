@@ -53,6 +53,9 @@ Make sure the log message not mess.
 When a sub-process crash, the other process need to stop also.
 
 # How to implement Multiple-thread AutoGen
+## Current build process data flow diagram.
+
+## AutoGen Multiple thread enabled build process data flow diagram.
 ## Shared Data
 The shared data is a dict including the following information. It's pickle-able data set. The shared data set define balance the size of shared data and the time cost of generating these data. The definition refer to AutoGen/DataPipe.py
 * Platform PCD: a Module to Pcd object set dict. Each Pcd has the finalized Pcd default value, Pcd Type and etc. The Pcd object here is a simplified PcdClassObject class. 

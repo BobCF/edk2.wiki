@@ -85,16 +85,16 @@ The shared data is a dict including the following information. It's pickle-able 
     * Create Dynamic Pcd DataBase and generate Pcd Driver's makefile, autogen.h and autogen.c
     * Schedule make
     * Generate build report
-    * Create AsBuildInf
 * Sub process do:
     * Evaluate the include files for a Module
     * Create Module Makefile 
     * Create Module Autogen.h and Augogen.c
+    * Create AsBuildInf
 ## PlatformAutoGen and WorkspaceAutoGen in sub-process
 In AutoGen/ModuleAutoGenHelper.py, I define WorkspaceInfo to provide the necessary interface as WorkspaceAutoGen; and defined PlatformInfo to provide necessary interface as PlatformAutoGen. The implementation of those interfaces are simpler, some of them just return the data retrieved from shared data.
 
 ## Multiple Process
-I set the process number as the half of the process number which is passed to build.py. That's because when building a platform with IA32 and X64 arches, the make phase of the first Arch overlap with the second Arch autogen phase.
+For now I set the process number as the half of the process number which is passed to build.py. That's because when building a platform with IA32 and X64 arches, the make phase of the first Arch overlap with the second Arch autogen phase. In the future,  build tool need to have ability to dynamically adjust the the process number for Autogen and Make for maximize the CPU resource.
 
 Each sub-process need to restore the same environment variable as main-process, read the shared data, create WorkspaceInfo object and PlatformInfo object and handle the module which is retrieved from a queue.
 

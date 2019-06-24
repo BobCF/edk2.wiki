@@ -8,7 +8,7 @@ Timestamp based incremental build re-uses the output of AutoGen phase and the ou
 
 There are 2 levels of checkpoint for AutoGen phase incremental build, platform level, module level. 
 
-Platform level checkpoint are:
+Platform level checkpoint files are:
 * fdf file and all its include fdf files
 * dsc file and its include dsc file
 * all dec file
@@ -17,7 +17,7 @@ Platform level checkpoint are:
 * build_rule.txt 
 * tools_def.txt
 
-Module level checkpoint are:
+Module level checkpoint files are:
 * module inf file
 * files under inf [source] section
 * library inf files

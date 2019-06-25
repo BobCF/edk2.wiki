@@ -99,6 +99,10 @@ When all the sub-process finished its tasks, the task queue get empty, the main-
 
 # How to verify and testing
 * The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
+* Unit testing
+    1. This feature will be implemented by multiple small patches. Do unit test on each patch.
+    2. 
+* Regression testing
 * Performance testing
 
 # Another Benefit

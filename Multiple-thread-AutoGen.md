@@ -69,7 +69,7 @@ The shared data is a dict including the following information. It's pickle-able 
 * MixedPcd: Mixed type pcd set.
 * Pcd from command line: Pcd value from command line.
 * Build Command: Platform build command.
-* AsBuildModulezList: module list from fdf
+* AsBuildModuleList: module list from fdf
 * Global Defines: global macro from Dsc.
 * Macros from command line: global macro from Command line.
 * Environment variable: Environment variable

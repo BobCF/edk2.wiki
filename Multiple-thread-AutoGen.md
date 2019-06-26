@@ -44,10 +44,11 @@ Python multiple process is good for Compute-intensive tasks. It starts additiona
 * We need to resolve the conflict between item 2# and item 3#
 
 ### Multiple Process management
-Besides multiple process autogen, we also have multiple thread make, and multiple thread cl.exe for VS tool chain. There is a case, under that, the basetools performance would decline because of current multiple-thread doing everything. If the CPU arch list are IA32 and X64, the X64 AutoGen phase and IA32 Make phase will overlap. During the overlap time slot, there will be multiple process autogen, multiple thread of make and multiple thread cl running at the same time, the cpu usage will be out of its limitation. So we have to well manage the multiple threads/process so that make the build tool have the best performance.
+Besides multiple process autogen, we also have multiple thread make, and multiple thread cl.exe for VS tool chain. There is a case, under that, the basetools performance would decline because of current multiple-thread doing everything. If the CPU arch list are IA32 and X64, the X64 AutoGen phase and IA32 Make phase will overlap. During the overlap time, there will be multiple process autogen, multiple thread of make and multiple thread cl.exe running at the same time, each of them requests the max cpu resource, the cpu usage will be out of its limitation, then the basetool performance will not increase but decline.
+So we have to well manage the multiple threads/process so that make the build tool have the best performance.
 
 ### Logging
-**Will add more contents.**
+Python logger module is not multiple-process safe. 
 
 ### Error handling
 When a sub-process crash, the other process need to stop also.

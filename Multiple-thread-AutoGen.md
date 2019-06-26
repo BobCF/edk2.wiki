@@ -43,6 +43,9 @@ Python multiple process is good for Compute-intensive tasks. It starts additiona
 * In the main process, we'll evaluate global settings, schedule make, generate report and generate AsBuildInf, these tasks need have all AutoGen objects. In sub-process, we'll mainly handle module specific things such as apply global settings to itself, generate autogen files. That's in both main process and sub process, we need ModuleAutoGen, that also means we need platformautogen and workspaceautogen. 
 * We need to resolve the conflict between item 2# and item 3#
 
+### Multiple Process management
+Besides multiple process autogen, we also have multiple thread make, and multiple thread cl.exe for VS tool chain. There is a case, under that, the basetools performance would decline because of current multiple-thread doing everything. If the CPU arch list are IA32 and X64, the X64 AutoGen phase and IA32 Make phase will overlap. During the overlap time slot, there will be multiple process autogen, multiple thread of make and multiple thread cl running at the same time, the cpu usage will be out of its limitation. So we have to well manage the multiple threads/process so that make the build tool have the best performance.
+
 ### Logging
 **Will add more contents.**
 

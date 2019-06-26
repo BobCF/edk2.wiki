@@ -1,6 +1,6 @@
 # Why multiple-thread AutoGen is needed
 ## Performance
-Obviously, multiple thread can improve a application's performance because by applying it, the application can maximize the usage of CPU resource. Therefore, build tool need to enable multiple-thread overall.
+Multiple thread can improve a application's performance because by applying it, the application can maximize the usage of CPU resource. Therefore, build tool need to enable multiple-thread overall.
 
 Build process can be split into 3 phases, AutoGen phase, Make phase and GenFds phase. AutoGen phase is mainly to evaluate all the global settings which are from build options, Dsc files, Fdf file and Dec files, and apply those global settings to modules and then generate each module's autogen.h, autogen.c and makefile; Make phase is to execute make command in each module build folder; and GenFds phase is to combine each module's binary file into FD image based on the UEFI spec.
 
@@ -44,7 +44,7 @@ Python multiple process is good for Compute-intensive tasks. It starts additiona
 * We need to resolve the conflict between item 2# and item 3#
 
 ### Logging
-Make sure the log message not mess.
+**Will add more contents.**
 
 ### Error handling
 When a sub-process crash, the other process need to stop also.
@@ -97,7 +97,10 @@ Each sub-process need to restore the same environment variable as main-process, 
 
 When all the sub-process finished its tasks, the task queue get empty, the main-process will create build unit and schedule the thread to execute make for each module. After that, loop to the next Arch.
 
+**Will add more content about multiple process management.**
+
 # How to verify and testing
+**Will add more content**
 * The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
 * Unit testing
     1. This feature will be implemented by multiple small patches. Do unit test on each patch.

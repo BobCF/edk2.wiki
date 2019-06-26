@@ -101,6 +101,9 @@ Each sub-process need to restore the same environment variable as main-process, 
 
 When all the sub-process finished its tasks, the task queue get empty, the main-process will create build unit and schedule the thread to execute make for each module. After that, loop to the next Arch.
 
+TODO: work out the multiple process management.
+TODO: work out the solution of multiple-process logging.
+
 **Will add more content about multiple process management.**
 
 # How to verify and testing

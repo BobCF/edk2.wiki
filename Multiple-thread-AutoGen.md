@@ -44,7 +44,7 @@ Python multiple process is good for Compute-intensive tasks. It starts additiona
 * We need to resolve the conflict between item 2# and item 3#
 
 ### Multiple Process management
-Besides multiple process autogen, we also have multiple thread make, and multiple thread cl.exe for VS tool chain. There is a case, under that, the basetools performance would decline because of current multiple-thread doing everything. If the CPU arch list are IA32 and X64, the X64 AutoGen phase and IA32 Make phase will overlap. During the overlap time, there will be multiple process autogen, multiple thread of make and multiple thread cl.exe running at the same time, each of them requests the max cpu resource, the cpu usage will be out of its limitation, then the basetool performance will not increase but decline.
+Besides multiple process autogen, we also have multiple thread make, and multiple thread cl.exe for VS tool chain. There is a case, under that, the basetools performance would decline because of current multiple-thread doing everything. If the CPU arch list are IA32 and X64, the X64 AutoGen phase and IA32 Make phase will overlap. During the overlap time, there will be multiple process autogen, multiple thread of make and multiple thread cl.exe running at the same time, each of them requests the max cpu resource, the cpu usage will be out of its limitation, then the basetool performance would not increase but decline.
 So we have to well manage the multiple threads/process so that make the build tool have the best performance.
 
 ### Logging
@@ -87,6 +87,8 @@ The shared data is a dict including the following information. It's pickle-able 
     * Schedule make
     * Generate build report
 * Sub process do:
+    * Restore the same environment variable as main-process based on the shared data.
+    * Create WorkspaceInfo object and PlatformInfo object as the interface of the shared data.
     * Evaluate the include files for a Module
     * Generate the content of Module Makefile and create that file. 
     * Generate the content of Module AutoGen.c, AutoGen.h and create those files. 
@@ -95,16 +97,17 @@ The shared data is a dict including the following information. It's pickle-able 
 In AutoGen/ModuleAutoGenHelper.py, I define WorkspaceInfo to provide the necessary interface as WorkspaceAutoGen; and defined PlatformInfo to provide necessary interface as PlatformAutoGen. The implementation of those interfaces are simpler, some of them just return the data retrieved from shared data.
 
 ## Multiple Process
-For now I set the process number as the half of the process number which is passed to build.py. That's because when building a platform with IA32 and X64 arches, the make phase of the first Arch overlap with the second Arch autogen phase. In the future,  build tool need to have ability to dynamically adjust the the process number for Autogen and Make for maximize the CPU resource.
+### Process/Thread number
+User can provide a thread number to build tool, and if not, build tool will get the system logical processor number as the thread number. In general, this number equals to the system logical processor number. 
 
-Each sub-process need to restore the same environment variable as main-process, read the shared data, create WorkspaceInfo object and PlatformInfo object and handle the module which is retrieved from a queue.
+Since in the build process there is a period that the Make phase for first arch overlap with the AutoGen phase for second arch, there will be more process request CPU resource than system logical processor number. For example, the process/thread number is 8, during that period, there would be 8 autogen process and 8 make process and 8 threads in each cl.exe.
 
-When all the sub-process finished its tasks, the task queue get empty, the main-process will create build unit and schedule the thread to execute make for each module. After that, loop to the next Arch.
+To avoid too many process race the CPU resource, we can have 2 options:
+1. Remove the overlap of AutoGen phase and Make phase.
+2. Dynamic adjust the process/thread number for AutoGen, Make and cl.exe
 
-TODO: work out the multiple process management.
+### Multiple-process logging
 TODO: work out the solution of multiple-process logging.
-
-**Will add more content about multiple process management.**
 
 # How to verify and testing
 **Will add more content**

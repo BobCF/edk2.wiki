@@ -110,20 +110,28 @@ To avoid too many process race the CPU resource, we can have 2 options:
 TODO: work out the solution of multiple-process logging.
 
 # How to verify and testing
-This feature is implemented by a serial patches.
+The POC code is in https://github.com/BobCF/edk2/tree/MAuto2. The POC code can build successfully on Ovmf, MinPlatform and Intel internal platforms.
+
+This feature is implemented by a serial patches which cover the following aspects.
 1. Separate the AutoGen.py into 3 small py files. One is for AutoGen base class, one is for WorkspaceAutoGen class and PlatformAutoGen class, and the one for ModuleAutoGen class.
 2. Create a new class DataPipe to store the Platform scope settings. Create a new class PlatformInfo to provide the same interface as PlatformAutoGen. PlatformInfo class is initialized by DataPipe instance. Create a new class WorkspaceInfo to provide the same interface as WorkspaceAutoGen. WorkspaceInfo class is initialized by DataPipe instance.
 3. PlatformAutoGen fill the content to DataPipe instance.
 4. Change ModuleAutoGen to depends on DataPipe, PlatformInfo and WorkspaceInfo. Remove the dependency of ModuleAutoGen to PlatformAutoGen.
+5. Create AutoGen Worker class to run the Module Autogen code.
+6. Implement the multiple process launch code.
+7. Patch for create the functions that helpful.
 
-## Regression Testing
-Regression testing will be covered by Intel internal CI system.
-* The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
-* Unit testing
-    1. This feature will be implemented by multiple small patches. Do unit test on each patch.
-    2. 
-* Regression testing
-* Performance testing
+## System Testing and Regression Testing
+* Build successfully on open source platform
+* Pass Intel internal CI test.
+
+## Unit testing
+Create unit test case for each of patches.
+1. Separate AutoGen.py. 
+2. 
+
+## Performance testing
+* Perform performance testing on opensource platform and Intel internal platforms.
 
 # Another Benefit
 By implementing this feature, we have to separate the original autogen phase into 2 small sub-phase, global setting evaluation phase and module autogen phase. As such, we can cache the global settings for incremental build that will save the global setting evaluation time if user only change the module's file.

@@ -110,7 +110,14 @@ To avoid too many process race the CPU resource, we can have 2 options:
 TODO: work out the solution of multiple-process logging.
 
 # How to verify and testing
-**Will add more content**
+This feature is implemented by a serial patches.
+1. Separate the AutoGen.py into 3 small py files. One is for AutoGen base class, one is for WorkspaceAutoGen class and PlatformAutoGen class, and the one for ModuleAutoGen class.
+2. Create a new class DataPipe to store the Platform scope settings. Create a new class PlatformInfo to provide the same interface as PlatformAutoGen. PlatformInfo class is initialized by DataPipe instance. Create a new class WorkspaceInfo to provide the same interface as WorkspaceAutoGen. WorkspaceInfo class is initialized by DataPipe instance.
+3. PlatformAutoGen fill the content to DataPipe instance.
+4. Change ModuleAutoGen to depends on DataPipe, PlatformInfo and WorkspaceInfo. Remove the dependency of ModuleAutoGen to PlatformAutoGen.
+
+## Regression Testing
+Regression testing will be covered by Intel internal CI system.
 * The POC code can build Ovmf platform successfully. https://github.com/BobCF/edk2/tree/MAuto2
 * Unit testing
     1. This feature will be implemented by multiple small patches. Do unit test on each patch.

@@ -110,6 +110,13 @@ To avoid too many process race the CPU resource, we can have 2 options:
 TODO: work out the solution of multiple-process logging.
 
 # How to verify and testing
+## Test Strategy
+Since this feature does not introduce new functionality. It's only the change of AutoGen implementation. The regression testing is enough. There will be 3 categories of regression testing:
+1. Clean build regression.
+2. Incremental build regression.
+3. Performance regression.
+
+## Code implementation
 The POC code is in https://github.com/BobCF/edk2/tree/MAuto2. The POC code can build successfully on Ovmf, MinPlatform and Intel internal platforms.
 
 This feature is implemented by a serial patches which cover the following aspects.
@@ -119,16 +126,14 @@ This feature is implemented by a serial patches which cover the following aspect
 4. Change ModuleAutoGen to depends on DataPipe, PlatformInfo and WorkspaceInfo. Remove the dependency of ModuleAutoGen to PlatformAutoGen.
 5. Create AutoGen Worker class to run the Module Autogen code.
 6. Implement the multiple process launch code.
-7. Patch for create the functions that helpful.
+7. Patch for additional helpful functions.
 
-## System Testing and Regression Testing
-* Build successfully on open source platform
-* Pass Intel internal CI test.
-
-## Unit testing
-Create unit test case for each of patches.
-1. Separate AutoGen.py. 
-2. 
+## Testing method
+I created a regression testing framework to perform the testing. https://github.com/BobCF/edk2_basetools_regression_test.
+This framework can do:
+* Clone repository.
+* Build a specific platform twice.
+* Compare the autogen files between two times build.
 
 ## Performance testing
 * Perform performance testing on opensource platform and Intel internal platforms.

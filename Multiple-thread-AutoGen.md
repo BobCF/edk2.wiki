@@ -120,7 +120,7 @@ Since this feature does not introduce new functionality. It's only the change of
 3. Performance regression.
 
 ## Code implementation
-The POC code is in https://github.com/BobCF/edk2/tree/MAuto2. The POC code can build successfully on Ovmf, MinPlatform and Intel internal platforms.
+The POC code is in https://github.com/BobCF/edk2/tree/MAuto4. The POC code can build successfully on Ovmf, MinPlatform and Intel internal platforms.
 
 This feature is implemented by a serial patches which cover the following aspects.
 1. Separate the AutoGen.py into 3 small py files. One is for AutoGen base class, one is for WorkspaceAutoGen class and PlatformAutoGen class, and the one for ModuleAutoGen class.

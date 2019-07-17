@@ -102,12 +102,15 @@ User can provide a thread number to build tool, and if not, build tool will get 
 
 Since in the build process there is a period that the Make phase for first arch overlap with the AutoGen phase for second arch, there will be more process request CPU resource than system logical processor number. For example, the process/thread number is 8, during that period, there would be 8 autogen process and 8 make process and 8 threads in each cl.exe.
 
-To avoid too many process race the CPU resource, we can have 2 options:
-1. Remove the overlap of AutoGen phase and Make phase.
-2. Dynamic adjust the process/thread number for AutoGen, Make and cl.exe
+To avoid too many process race the CPU resource, I remove the overlap of AutoGen phase and Make phase. Build tool will create the autogen files for each arch firstly and then start Make phase.
 
 ### Multiple-process logging
-TODO: work out the solution of multiple-process logging.
+Multiple AutoGen processes will race the log file when "-j logfile" build option is used.
+
+To resolve this problem, the following change can be done:
+* Create a Queue to transfer the log information between processes.
+* Change the EdkLogger original handler from sys.stdout/sys.stderr to QueueHandler.
+* Create a thread in main process to listen the log message from main/autogen subprocesses and put the log message to the console or log file.
 
 # How to verify and testing
 ## Test Strategy

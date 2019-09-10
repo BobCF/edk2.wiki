@@ -14,13 +14,14 @@ I'd like to do the build time comparison of building OvmfPkg (edk2: 000ab9) with
 Python cProfile
 ### Target Platform
 OvfmIa32X64
-build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 t VS2015x86 -y report.txt
+
+`build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 t VS2015x86 -y report.txt`
 ### Build Machine Configuration
-Processor: i7-6700 CPU @ 3.40GHz 3.41GHz
-RAM: 16 GB
-OS: Windows 10 64-bit
-Python: 2.7.15 & 3.7.1
-ToolChain: VS2015x86
+- Processor: i7-6700 CPU @ 3.40GHz 3.41GHz
+- RAM: 16 GB
+- OS: Windows 10 64-bit
+- Python: 2.7.15 & 3.7.1
+- ToolChain: VS2015x86
 
 ## Performance analysis in each phase
 ### AutoGen

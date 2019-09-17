@@ -24,6 +24,7 @@ This page is going to discuss what have been done to improve edk2 build performa
 
 ### Profiling tools
 cProfile
+
 profile-viewer
 
 ### Target Platform
@@ -39,6 +40,8 @@ OvfmIa32X64
 
 ## The result of improvement comparing to edk2-stable201811
 ### Build time
+For Ovmf platform the build time reduce from 227 seconds to 132 seconds, reducing 41.85% build time. And the overhead of processing edk2 specific action reduced from 32.14% to 14.39%.
+
 - edk2-stable201811
 
 | Build Duration  | 00:03:47  | 100% |

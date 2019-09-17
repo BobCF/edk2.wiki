@@ -23,7 +23,9 @@ This page is going to discuss what have been done to improve edk2 build performa
 - What can be done to improve build performance further
 
 ### Profiling tools
-Python cProfile
+cProfile
+profile-viewer
+
 ### Target Platform
 OvfmIa32X64
 
@@ -39,22 +41,30 @@ OvfmIa32X64
 ### Build time
 - edk2-stable201811
 
-| Build Duration  | 00:03:47  |
-| :------------- | :------------- |
-| AutoGen Duration  | 00:00:37  |
-| Make Duration  | 00:02:32  |
-| GenFds Duration  | 00:00:36 |
+| Build Duration  | 00:03:47  | 100% |
+| :------------- | :------------- |:--|
+| AutoGen Duration  | 00:00:37  | 16.29% |
+| Make Duration  | 00:02:32  | 66.96% |
+| GenFds Duration  | 00:00:36 | 15.85% | 
 
 - edk2 master
 
-| Build Duration  | 00:02:12  |
-| :------------- | :------------- |
-| AutoGen Duration  | 00:00:16  |
-| Make Duration  | 00:01:53  |
-| GenFds Duration  | 00:00:03 |
+| Build Duration  | 00:02:12  | 100% |
+| :------------- | :------------- |:--|
+| AutoGen Duration  | 00:00:16  |12.12%|
+| Make Duration  | 00:01:53  |85.60%|
+| GenFds Duration  | 00:00:03 |2.27%|
 
 ### Performance Profile
+- Generate the profile
 
+`py -3 -m cProfile -o profile_master.profile BaseTools\Source\Python\build\build.py -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86`
+
+- View the profile
+
+`runsnake profile_master.profile`
+
+From the profile, we can see the main parts in a build process and their proportion of the build time.
 ## Performance analysis in each phase
 
 ## Todo

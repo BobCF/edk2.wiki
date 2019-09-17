@@ -36,20 +36,24 @@ OvfmIa32X64
 - ToolChain: VS2015x86
 
 ## The result of improvement comparing to edk2-stable201811
+### Build time
 - edk2-stable201811
 
-| First Header  | Second Header |
-| ------------- | ------------- |
 | Build Duration  | 00:03:47  |
+| :------------- | :------------- |
 | AutoGen Duration  | 00:00:37  |
 | Make Duration  | 00:02:32  |
 | GenFds Duration  | 00:00:36 |
 
 - edk2 master
-Build Duration:       00:02:12
-AutoGen Duration:     00:00:16
-Make Duration:        00:01:53
-GenFds Duration:      00:00:03
+
+| Build Duration  | 00:02:12  |
+| :------------- | :------------- |
+| AutoGen Duration  | 00:00:16  |
+| Make Duration  | 00:01:53  |
+| GenFds Duration  | 00:00:03 |
+
+### Performance Profile
 
 ## Performance analysis in each phase
 

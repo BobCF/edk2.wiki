@@ -25,7 +25,7 @@ This page is going to discuss what have been done to improve edk2 build performa
 ### Profiling tools
 cProfile
 
-profile-viewer
+profile-viewer (https://pypi.org/project/profile-viewer/)
 
 ### Target Platform
 OvfmIa32X64
@@ -67,7 +67,7 @@ For Ovmf platform the build time reduce from 227 seconds to 132 seconds, reducin
 
 `runsnake profile_master.profile`
 
-From the profile, we can see the main parts in a build process and their proportion of the build time.
+
 ## Performance analysis in each phase
 
 ## Todo

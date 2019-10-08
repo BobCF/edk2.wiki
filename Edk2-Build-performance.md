@@ -68,6 +68,14 @@ For Ovmf platform the build time reduce from 227 seconds to 132 seconds, reducin
 `runsnake profile_master.profile`
 
 
-## Performance analysis in each phase
-
+## Performance Testing
+References.
+1. https://devblogs.microsoft.com/cppblog/how-we-test-the-compiler-performance/
+Three areas of compiler performance: Compiler Throughput, Generated Code Quality, Generated Code Size.
+2. [Art of Computer Systems Performance Analysis Techniques For Experimental Design Measurements Simulation And Modeling](http://www.eletrica.ufpr.br/pedroso/2014/TE816/Art_Of_Computer_Systems_Performance_Analysis_Techniques_For_Experimental_Measurements_Simulation_And_Modeling-Raj_Jain.pdf)
+3. [How we test the compiler backend](https://devblogs.microsoft.com/cppblog/how-we-test-the-compiler-backend/)
+4. [Incremental whole program optimization and compilation](https://ieeexplore.ieee.org/document/7863742)
+5. [Performance Tests](https://devblogs.microsoft.com/cppblog/performance-tests/)
+6. [Benchmarking the Ninja build system](https://david.rothlis.net/ninja-benchmark/)
+7. [Make vs Ninja Performance Comparison](https://hamelot.io/programming/make-vs-ninja-performance-comparison/)
 ## Todo

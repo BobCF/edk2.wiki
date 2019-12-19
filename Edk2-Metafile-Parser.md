@@ -1,0 +1,44 @@
+## Parse Dsc File
+### DscParser class (`Edk2/BaseTools/Source/Python/Workspace/MetaFileParser.py`)
+
+The parameters of DscParser initialization function are:
+
+- FilePath: Path to dsc file
+- FileType: MODEL_FILE_DSC which is evaluated to a number 1013
+- Arch
+- Table: a instance of MetaFileStorage class whose initialization parameters are:
+   - a instance of WorkspaceDatabase class.
+   - FilePath
+   - FileType
+
+WorkspaceDatabase is for storing the all metadata files' basic information, such as file path, timestamp and etc.
+
+The parsing process has two steps. One is to read the dsc file and store its content into a DscParser instance internal list called `_RawTable`. The other step is to read each line in `_RawTable` and do further processing including Macro replacement, syntax checking, included file extending, directive evaluation, and store the result into another internal list `_Table`
+
+The schema of `_Table` and `_RawTable` are the same.
+```
+    ID REAL PRIMARY KEY,
+    Model INTEGER NOT NULL, // Section Name
+    Value1 TEXT NOT NULL,
+    Value2 TEXT,
+    Value3 TEXT,
+    Scope1 TEXT,
+    Scope2 TEXT,
+    Scope3 TEXT,
+    BelongsToItem REAL NOT NULL,
+    FromItem REAL NOT NULL,
+    StartLine INTEGER NOT NULL,
+    StartColumn INTEGER NOT NULL,
+    EndLine INTEGER NOT NULL,
+    EndColumn INTEGER NOT NULL,
+    Enabled INTEGER DEFAULT 0
+```
+Using [] style to query data of dsc file. The query condition can be Model, Scope1, Scope2, BelongsToItem and FromItem. The data from a query is a list.
+
+For example, to retrieve Module info from dsc, the user can do:
+
+```
+RecordList = DscParser[MODEL_META_DATA_COMPONENT, 'IA32']
+for Record in RecordList:
+    # Process Record
+```

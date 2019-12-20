@@ -38,12 +38,12 @@ The schema of `_Table` and `_RawTable` are the same.
     EndColumn INTEGER NOT NULL,
     Enabled INTEGER DEFAULT 0
 ```
-Using [] style to query data of dsc file. The query condition can be Model, Scope1, Scope2, BelongsToItem and FromItem. The data from a query is a list.
+Using [] style to query data of dsc file. The query condition can be Model, Scope1 and Scope2 which are map to the section header [Model.Scope1.Scope2], Scope1 and Scope2 are optional.  The data from a query is a list. Each item in that list is a tuple of ( Value1, Value2, Value3, Scope1, Scope2, Scope3, record Id, Line Number)
 
 For example, to retrieve Module info from dsc, the user can do:
 
 ```
-RecordList = DscParser[MODEL_META_DATA_COMPONENT, 'IA32']
-for Record in RecordList:
-    # Process Record
+RecordList = DscParser[MODEL_PCD_DYNAMIC_EX_HII, 'IA32']
+for (TokenSpaceGuid, PcdCName, Setting, Arch, SkuName, DefaultStoreName, Id, LineNum) in RecordList:
+    ...
 ```

@@ -20,6 +20,8 @@ The parameters of DscParser initialization function are:
    - a instance of WorkspaceDatabase class.
    - FilePath
    - FileType
+- Owner: For the root dsc file the value is -1, for the included dsc file, the value is the ID of the line of "!include" statement from its parent.
+- From: For the root dsc file the value is -1, for the included dsc file, the value is the ID of the line of "!include" statement from its parent.
 
 WorkspaceDatabase is for storing the all metadata files' basic information, such as file path, timestamp and etc.
 

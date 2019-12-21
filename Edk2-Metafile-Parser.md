@@ -5,6 +5,7 @@ Fdf file parser is implemented as another style.
 
 ## Parsing Dsc File
 ### DscParser class (`Edk2/BaseTools/Source/Python/Workspace/MetaFileParser.py`)
+![Dsc Parser class diagram](https://github.com/BobCF/BobDocuments/blob/master/BaseTools/MetaFileParser/DscParser.png)
 
 The parameters of DscParser initialization function are:
 

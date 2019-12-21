@@ -23,7 +23,7 @@ The parameters of DscParser initialization function are:
 
 WorkspaceDatabase is for storing the all metadata files' basic information, such as file path, timestamp and etc.
 
-The parsing process has two steps. One is to read the dsc file and store its content into a DscParser instance internal list called `_RawTable`. The other step is to read each line in `_RawTable` and do further processing including Macro replacement, syntax checking, included file extending, directive evaluation, and store the result into another internal list `_Table`
+The parsing process has two steps. One is to read the dsc file, replace the Macro, check format, and store its content into a DscParser instance internal list called `_RawTable`. The other step is to read each line in `_RawTable` and do further processing including Macro replacement, syntax checking, included file extending, directive evaluation, and store the result into another internal list `_Table`
 
 The schema of `_Table` and `_RawTable` are the same.
 ```
@@ -55,6 +55,37 @@ for Record in RecordList:
 ```
 ## Parsing Inf File
 ### InfParser class (`Edk2/BaseTools/Source/Python/Workspace/MetaFileParser.py`)
-
+The schema of Inf file MetaData Table:
+```
+        ID REAL PRIMARY KEY,
+        Model INTEGER NOT NULL,
+        Value1 TEXT NOT NULL,
+        Value2 TEXT,
+        Value3 TEXT,
+        Scope1 TEXT,
+        Scope2 TEXT,
+        BelongsToItem REAL NOT NULL,
+        StartLine INTEGER NOT NULL,
+        StartColumn INTEGER NOT NULL,
+        EndLine INTEGER NOT NULL,
+        EndColumn INTEGER NOT NULL,
+        Enabled INTEGER DEFAULT 0
+```
 ## Parsing Dec File
 ### DecParser class (`Edk2/BaseTools/Source/Python/Workspace/MetaFileParser.py`)
+The schema of Dec file MetaData Table:
+```
+        ID REAL PRIMARY KEY,
+        Model INTEGER NOT NULL,
+        Value1 TEXT NOT NULL,
+        Value2 TEXT,
+        Value3 TEXT,
+        Scope1 TEXT,
+        Scope2 TEXT,
+        BelongsToItem REAL NOT NULL,
+        StartLine INTEGER NOT NULL,
+        StartColumn INTEGER NOT NULL,
+        EndLine INTEGER NOT NULL,
+        EndColumn INTEGER NOT NULL,
+        Enabled INTEGER DEFAULT 0
+```

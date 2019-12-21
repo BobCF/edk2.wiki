@@ -25,7 +25,7 @@ The parameters of DscParser initialization function are:
 
 WorkspaceDatabase is for storing the all metadata files' basic information, such as file path, timestamp and etc.
 
-The parsing process has two steps. One is to read the dsc file, replace the Macro, check format, and store its content into a DscParser instance internal list called `_RawTable`. The other step is to read each line in `_RawTable` and do further processing including Macro replacement, syntax checking, included file extending, directive evaluation, and store the result into another internal list `_Table`
+The parsing process has two steps. One (StartParse) is to read the dsc file, replace the Macro, check format, and store its content into a DscParser instance internal list called `_RawTable`. The other step (_PostProcess) is to read each line in `_RawTable` and do further processing including Macro replacement, syntax checking, included file extending, directive evaluation, and store the result into another internal list `_Table`
 
 The schema of `_Table` and `_RawTable` are the same.
 ```
@@ -73,6 +73,8 @@ The schema of Inf file MetaData Table:
         EndColumn INTEGER NOT NULL,
         Enabled INTEGER DEFAULT 0
 ```
+Inf file does not support !include and other instruction, so there is just one table inside inf parser object and there is no _PostProcess step.
+
 ## Parsing Dec File
 ### DecParser class (`Edk2/BaseTools/Source/Python/Workspace/MetaFileParser.py`)
 The schema of Dec file MetaData Table:
@@ -91,3 +93,5 @@ The schema of Dec file MetaData Table:
         EndColumn INTEGER NOT NULL,
         Enabled INTEGER DEFAULT 0
 ```
+
+Inf file does not support !include and other instruction, so there is just one table inside inf parser object and there is no _PostProcess step.

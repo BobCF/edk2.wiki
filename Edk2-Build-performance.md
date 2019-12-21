@@ -1,5 +1,5 @@
 ## Overview
-This page is going to discuss what have been done to improve edk2 build performance and what need to do in the future to further improvement. 
+This page is going to show what have been done to improve edk2 build performance and what need to do in the future to further improvement. 
 - Compare the build time of building OvmfPkg (edk2: 22e7523) with BaseTools (edk2-stable201811 tag + SHA-1: 073a76 and SHA-1: 7c3a1e) and BaseTools(master edk2: 22e7523). Between edk2-stable201811 and edk2 master (22e7523), there are multiple performance improvement related patches committed between edk2-stable201811 and edk2 master head version:
     - SHA-1: b3497b. BaseTools: AutoGen and GenFds share the parser data.
     - SHA-1: 2f818e. BaseTools: Replace the sqlite database with list

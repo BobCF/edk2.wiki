@@ -1,6 +1,8 @@
 ## Overall
 In one build process, the data of metadata files are stored in multiple tables which are implemented by python List. Those data are organized like a relational database. There is one table to record all metadata file basic information such as file name, file path, timestamp and etc. And there are multiple table to store dsc file content, inf file content and dec file content. 
 
+The MetaFileParser class has a member of MetaFileTable which is the table to store the metadata file content mentioned above. MetaFileParser parses the metadata file and insert each line content into MetaFileTable and provides a [] style access method to query data from MetaFileTable.
+
 ![MetaFile Parser class diagram](https://github.com/BobCF/BobDocuments/blob/master/BaseTools/MetaFileParser/MetaFileParser.png)
 
 Fdf file parser is implemented as another style. 

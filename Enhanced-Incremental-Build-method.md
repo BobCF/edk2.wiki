@@ -1,7 +1,7 @@
 ## Problem Statement
 To support incremental build, for each module, BaseTools read each of module's source files and use a regular expression to find the include files from include instruction recursively. The disadvantage of this method are:
-1. Slow 
-2. It can't handle the case that there is MACRO in include instruction. For example, `#include PATH(xxx.h)`. For such case, Basetool set the corresponding source code as FORCE_BUILD.
+1. Slow.
+2. It can't handle the case that there is MACRO in include instruction. For example, `#include PATH(xxx.h)`. For such case, Basetool set the corresponding source code as FORCE_BUILD which means build always.
 
 ## New Design
 Leverage the compiler capability to generate include files for a source file. This method will improve the performance of build tool.
@@ -9,7 +9,22 @@ Leverage the compiler capability to generate include files for a source file. Th
 2. Accurate. compiler can handle MACRO in include instruction well.
 
 ## Implementation
-- c file
-- asm file
-- vfr file
-- asl file
+For C files:
+    1. MSVS.
+        cl.exe has a build option /showIncludes to display include files on stdout. Build tool captures
+        that messages and generate dependency files, .deps files.
+    2. CLANG and GCC
+        -MMD -MF build option are used to generate dependency files by preprocessor. Build tool updates the
+       .deps files.
+
+For ASL files:
+    1. Trim find out all the included files, which are asl specific include format, and generate .trim.deps file.
+    2. ASL PP use c preprocessor to find out all included files with #include format and generate a .deps file
+    3. build tool updates the .deps file
+
+For ASM files (.asm, .s or .nasm):
+    1. Trim find out all the included files, which are asm specific include format, and generate .trim.deps file.
+    2. ASM PP use c preprocessor to find out all included files with #include format and generate a deps file
+    3. build tool updates the .deps file
+
+Build tool create a file "dependency" which list the modules .deps files and file "dependency" will be !include into the Makefile.

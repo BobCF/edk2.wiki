@@ -9,7 +9,7 @@ Leverage the compiler capability to generate include files for a source file. Th
 2. Accurate. compiler can handle MACRO in include instruction well.
 
 ## Implementation
-For C files:
+- C files:
     1. MSVS.
         cl.exe has a build option /showIncludes to display include files on stdout. Build tool captures
         that messages and generate dependency files, .deps files.
@@ -17,12 +17,12 @@ For C files:
         -MMD -MF build option are used to generate dependency files by preprocessor. Build tool updates the
        .deps files.
 
-For ASL files:
+- ASL files:
     1. Trim find out all the included files, which are asl specific include format, and generate .trim.deps file.
     2. ASL PP use c preprocessor to find out all included files with #include format and generate a .deps file
     3. build tool updates the .deps file
 
-For ASM files (.asm, .s or .nasm):
+- ASM files (.asm, .s or .nasm):
     1. Trim find out all the included files, which are asm specific include format, and generate .trim.deps file.
     2. ASM PP use c preprocessor to find out all included files with #include format and generate a deps file
     3. build tool updates the .deps file
